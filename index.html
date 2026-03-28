@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狗狗眼里你是什么东西？</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#FDFBF7;color:#4A4A4A;padding:20px;max-width:420px;margin:0 auto}
+.cover{display:block;background:#fff;border-radius:24px;padding:40px 24px;box-shadow:0 4px 24px rgba(0,0,0,0.05);text-align:center}
+.cover h1{font-size:26px;font-weight:800;margin-bottom:12px}
+.cover .intro{background:#fef2f5;border-radius:16px;padding:16px;margin:20px 0;font-size:14px;line-height:1.6;text-align:left}
+.cover .intro h3{color:#ff5e87;font-size:16px;margin-bottom:8px}
+.btn-start{width:100%;background:#FF758C;color:#fff;border:none;border-radius:16px;padding:18px;font-size:17px;font-weight:600;margin-top:20px}
+.question-box{display:none;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 4px 24px rgba(0,0,0,0.05)}
+.question-box.active{display:block}
+.question-page{display:none}
+.question-page.active{display:block}
+.progress{height:8px;background:#f1f1f5;border-radius:99px;margin-bottom:20px}
+.progress-inner{height:100%;background:linear-gradient(to right,#FF9A9E,#FF758C);border-radius:99px;transition:width 0.3s ease}
+.q-num{font-size:14px;color:#999;margin-bottom:8px}
+.q-text{font-size:18px;font-weight:700;margin-bottom:24px;line-height:1.4}
+.option{background:#F9F9F9;padding:16px 18px;border-radius:16px;margin-bottom:12px;cursor:pointer;font-size:16px;transition:all 0.2s ease;position:relative}
+.option:hover{background:#f2f2f7}
+.option.selected{background:#FF758C;color:#fff}
+.option.selected::after{content:"✓";position:absolute;right:16px;font-weight:bold}
+.btn-group{display:flex;gap:12px;margin-top:16px}
+.btn-prev{flex:1;background:#E2E2E4;color:#666;border:none;border-radius:16px;padding:18px}
+.btn-next{flex:2;background:#FF758C;color:#fff;border:none;border-radius:16px;padding:18px;font-size:17px;font-weight:600}
+.btn-next:disabled{background:#E2E2E4;color:#999}
+.result-box{display:none;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 4px 24px rgba(0,0,0,0.05);margin-top:20px}
+.result-box.active{display:block}
+.main-title{font-size:32px;font-weight:800;text-align:center;margin:8px 0}
+.main-title.gold{background:linear-gradient(135deg,#FFD700,#FF758C);-webkit-background-clip:text;color:transparent}
+.sub-title{font-size:18px;font-weight:600;color:#FF758C;text-align:center;margin-bottom:20px}
+.score-box{text-align:center;margin:0 0 24px}
+.total-score{display:inline-block;background:#FFF0F5;color:#FF758C;padding:10px 20px;border-radius:20px;font-size:16px;font-weight:700}
+.tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.tag{background:#FFF0F5;color:#FF758C;padding:10px 16px;border-radius:20px;font-size:14px;font-weight:600}
+.tip-bubble{background:#FFF0F5;color:#FF758C;padding:8px 12px;border-radius:12px;font-size:13px;text-align:center;margin:10px 0}
+.section{margin:32px 0}
+.section-head{font-size:18px;font-weight:700;margin-bottom:16px;color:#333}
+.desc{line-height:1.8;font-size:16px;color:#444;margin-bottom:14px}
+.bar-box{margin:16px 0}
+.bar-text{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:6px}
+.bar-desc{font-size:14px;color:#888;margin-bottom:8px}
+.bar{height:10px;background:#f1f1f5;border-radius:6px}
+.bar-fill{height:100%;background:linear-gradient(to right,#FF9A9E,#FF758C);border-radius:6px}
+.copy-box{background:#fef2f5;border-radius:16px;padding:18px;margin:20px 0;text-align:center}
+.copy-title{font-size:15px;color:#ff5e87;font-weight:700;margin-bottom:10px}
+.copy-btn{background:#fff;color:#FF758C;border:1px solid #FF758C;padding:10px 16px;border-radius:12px;font-weight:600}
+.final-quote{background:#FFF0F5;border-radius:16px;padding:20px;text-align:center;margin:30px 0;color:#ff5e87;font-weight:600}
+.btn-share{width:100%;background:#FF758C;color:#fff;padding:20px;border-radius:18px;font-weight:700;border:none;font-size:17px;margin-bottom:12px}
+.btn-restart{text-align:center;color:#999;padding:10px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="cover" id="cover">
+  <h1>🐶 狗狗眼里你是什么东西？</h1>
+  <div class="intro">
+    <h3>超准爆笑测试</h3>
+      1. 你是主人 / 保姆 / 饭票 / 仆人？<br>
+      2. 它表面爱你，内心怎么吐槽你<br>
+      3. 真实家庭地位大公开<br>
+      4. 它偷偷爱你的奇葩方式<br>
+      5. 狗界MBTI+精准人设<br>
+      6. 看完直接笑到打鸣
+  </div>
+  <button class="btn-start" onclick="goTest()">开始测谎</button>
+</div>
+
+<div class="question-box" id="question-box">
+  <div class="question-page active" data-page="1">
+    <div class="progress"><div class="progress-inner" style="width:5%"></div></div>
+    <div class="q-num">1/20</div>
+    <div class="q-text">进门时，它的迎接姿势是？</div>
+    <div class="option" data-score="1">飞扑+狂舔，激动到模糊</div>
+    <div class="option" data-score="2">摇尾巴意思一下</div>
+    <div class="option" data-score="5">抬个头继续睡，理都不理</div>
+    <div class="option" data-score="3">原地转圈，假装很忙</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="2">
+    <div class="progress"><div class="progress-inner" style="width:10%"></div></div>
+    <div class="q-num">2/20</div>
+    <div class="q-text">你吃东西时，它的反应是？</div>
+    <div class="option" data-score="5">死死盯着，口水直流</div>
+    <div class="option" data-score="1">安静坐好，乖乖等待</div>
+    <div class="option" data-score="3">直接上手抢，毫不客气</div>
+    <div class="option" data-score="2">无所谓，自己玩自己的</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="3">
+    <div class="progress"><div class="progress-inner" style="width:15%"></div></div>
+    <div class="q-num">3/20</div>
+    <div class="q-text">睡觉最喜欢睡哪里？</div>
+    <div class="option" data-score="1">紧贴着你，必须贴贴</div>
+    <div class="option" data-score="5">占你枕头/床正中央</div>
+    <div class="option" data-score="2">自己的小窝，互不打扰</div>
+    <div class="option" data-score="4">门口当保安，守护全家</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="4">
+    <div class="progress"><div class="progress-inner" style="width:20%"></div></div>
+    <div class="q-num">4/20</div>
+    <div class="q-text">叫它名字时，它会？</div>
+    <div class="option" data-score="1">秒回，飞奔而来</div>
+    <div class="option" data-score="3">耳朵动一下，假装听见</div>
+    <div class="option" data-score="5">完全无视，听不见听不见</div>
+    <div class="option" data-score="2">看一眼，继续摆烂</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="5">
+    <div class="progress"><div class="progress-inner" style="width:25%"></div></div>
+    <div class="q-num">5/20</div>
+    <div class="q-text">犯错被抓包时，它的表情是？</div>
+    <div class="option" data-score="1">立刻认错，委屈巴巴</div>
+    <div class="option" data-score="5">死不承认，还瞪你</div>
+    <div class="option" data-score="3">装傻卖萌，企图蒙混</div>
+    <div class="option" data-score="2">无所谓，下次还敢</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="6">
+    <div class="progress"><div class="progress-inner" style="width:30%"></div></div>
+    <div class="q-num">6/20</div>
+    <div class="q-text">出门散步，它走在你哪里？</div>
+    <div class="option" data-score="4">走前面当老大，带你走</div>
+    <div class="option" data-score="1">乖乖走旁边，不爆冲</div>
+    <div class="option" data-score="5">东闻西看，完全放飞</div>
+    <div class="option" data-score="2">紧紧跟着，寸步不离</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="7">
+    <div class="progress"><div class="progress-inner" style="width:35%"></div></div>
+    <div class="q-num">7/20</div>
+    <div class="q-text">家里来客人，它会？</div>
+    <div class="option" data-score="5">疯狂叫，以为来抢地盘</div>
+    <div class="option" data-score="1">热情迎接，求摸摸</div>
+    <div class="option" data-score="3">躲起来，社恐发作</div>
+    <div class="option" data-score="2">淡定路过，与我无关</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="8">
+    <div class="progress"><div class="progress-inner" style="width:40%"></div></div>
+    <div class="q-num">8/20</div>
+    <div class="q-text">你玩手机不理它，它会？</div>
+    <div class="option" data-score="1">凑过来撒娇求关注</div>
+    <div class="option" data-score="5">直接把手机扒拉掉</div>
+    <div class="option" data-score="3">自己玩，绝不打扰</div>
+    <div class="option" data-score="2">叹气一声，默默离开</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="9">
+    <div class="progress"><div class="progress-inner" style="width:45%"></div></div>
+    <div class="q-num">9/20</div>
+    <div class="q-text">它护食吗？</div>
+    <div class="option" data-score="5">超级护，谁靠近凶谁</div>
+    <div class="option" data-score="1">完全不护，随便拿</div>
+    <div class="option" data-score="3">只护好吃的，普通的无所谓</div>
+    <div class="option" data-score="2">看心情，偶尔护一下</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="10">
+    <div class="progress"><div class="progress-inner" style="width:50%"></div></div>
+    <div class="q-num">10/20</div>
+    <div class="q-text">你假装打它，它会？</div>
+    <div class="option" data-score="1">害怕躲闪，委屈巴巴</div>
+    <div class="option" data-score="5">反咬你，谁怕谁</div>
+    <div class="option" data-score="3">愣住，一脸疑惑</div>
+    <div class="option" data-score="2">无动于衷，继续摆烂</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="11">
+    <div class="progress"><div class="progress-inner" style="width:55%"></div></div>
+    <div class="q-num">11/20</div>
+    <div class="q-text">你哭的时候，它会？</div>
+    <div class="option" data-score="1">立刻过来舔你安慰你</div>
+    <div class="option" data-score="5">一脸懵，不知道你在干嘛</div>
+    <div class="option" data-score="3">躲远一点，怕被传染</div>
+    <div class="option" data-score="2">该吃吃该喝喝，与我无关</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="12">
+    <div class="progress"><div class="progress-inner" style="width:60%"></div></div>
+    <div class="q-num">12/20</div>
+    <div class="q-text">它拆家吗？</div>
+    <div class="option" data-score="5">专业拆家，家具杀手</div>
+    <div class="option" data-score="1">从不拆家，天使小狗</div>
+    <div class="option" data-score="3">偶尔无聊拆一下</div>
+    <div class="option" data-score="2">只拆自己的玩具</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="13">
+    <div class="progress"><div class="progress-inner" style="width:65%"></div></div>
+    <div class="q-num">13/20</div>
+    <div class="q-text">它对你的触摸态度是？</div>
+    <div class="option" data-score="1">超爱，一摸就舒服到眯眼</div>
+    <div class="option" data-score="5">不耐烦，摸两下就躲开</div>
+    <div class="option" data-score="3">随便摸，不反抗也不享受</div>
+    <div class="option" data-score="2">只允许你摸特定部位</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="14">
+    <div class="progress"><div class="progress-inner" style="width:70%"></div></div>
+    <div class="q-num">14/20</div>
+    <div class="q-text">它会吃醋吗？</div>
+    <div class="option" data-score="1">超级醋坛子，一碰别的狗就炸</div>
+    <div class="option" data-score="5">完全不吃，无所谓</div>
+    <div class="option" data-score="3">轻微吃醋，瞪你一眼</div>
+    <div class="option" data-score="2">假装不吃，偷偷生气</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="15">
+    <div class="progress"><div class="progress-inner" style="width:75%"></div></div>
+    <div class="q-num">15/20</div>
+    <div class="q-text">它在家的地位是？</div>
+    <div class="option" data-score="5">皇帝级别，全家伺候</div>
+    <div class="option" data-score="1">乖乖宝宝，听你指挥</div>
+    <div class="option" data-score="3">平等室友，互不干涉</div>
+    <div class="option" data-score="2">小调皮，但有底线</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="16">
+    <div class="progress"><div class="progress-inner" style="width:80%"></div></div>
+    <div class="q-num">16/20</div>
+    <div class="q-text">你出门，它会？</div>
+    <div class="option" data-score="1">焦虑哼唧，舍不得你</div>
+    <div class="option" data-score="5">开心到转圈，终于自由了</div>
+    <div class="option" data-score="3">淡定目送，毫无波澜</div>
+    <div class="option" data-score="2">趴在门口等你</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="17">
+    <div class="progress"><div class="progress-inner" style="width:85%"></div></div>
+    <div class="q-num">17/20</div>
+    <div class="q-text">它会主动找你玩吗？</div>
+    <div class="option" data-score="1">天天找，粘人精本精</div>
+    <div class="option" data-score="5">从不找，你找它还嫌烦</div>
+    <div class="option" data-score="3">偶尔想玩了才找你</div>
+    <div class="option" data-score="2">只在无聊时找你</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="18">
+    <div class="progress"><div class="progress-inner" style="width:90%"></div></div>
+    <div class="q-num">18/20</div>
+    <div class="q-text">它对你的零食态度？</div>
+    <div class="option" data-score="5">为了零食可以出卖灵魂</div>
+    <div class="option" data-score="1">有礼貌，等你允许再吃</div>
+    <div class="option" data-score="3">抢着吃，斯文不存在</div>
+    <div class="option" data-score="2">挑嘴，不好吃不吃</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="19">
+    <div class="progress"><div class="progress-inner" style="width:95%"></div></div>
+    <div class="q-num">19/20</div>
+    <div class="q-text">它睡觉会打呼/做梦踹腿吗？</div>
+    <div class="option" data-score="5">天天打呼，比人还响</div>
+    <div class="option" data-score="1">安安静静，小天使</div>
+    <div class="option" data-score="3">偶尔做梦蹬腿</div>
+    <div class="option" data-score="2">说梦话，小声哼哼</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">下一题</button>
+    </div>
+  </div>
+  <div class="question-page" data-page="20">
+    <div class="progress"><div class="progress-inner" style="width:100%"></div></div>
+    <div class="q-num">20/20</div>
+    <div class="q-text">总体评价，你家狗是？</div>
+    <div class="option" data-score="1">贴心小棉袄</div>
+    <div class="option" data-score="5">叛逆逆子</div>
+    <div class="option" data-score="3">佛系摆烂大爷</div>
+    <div class="option" data-score="2">相爱相杀损友</div>
+    <div class="btn-group">
+      <button class="btn-prev" onclick="goPrev()">上一题</button>
+      <button class="btn-next">查看结果</button>
+    </div>
+  </div>
+</div>
+
+<div class="result-box" id="result-box">
+  <div class="main-title gold" id="r-title">至高无上的神</div>
+  <div class="sub-title" id="r-sub">绝对主人</div>
+  <div class="score-box"><div class="total-score" id="r-score"></div></div>
+  <div style="text-align:center;font-weight:bold;margin-bottom:12px">🐾 它的专属狗设</div>
+  <div class="tags" id="r-dog-setting"></div>
+  <div class="tags" id="r-tags"></div>
+  <div class="tip-bubble">💡 快分享给狗友，看看谁家庭地位更低！</div>
+
+  <div class="section">
+    <div class="section-head">❤️ 核心数据分析</div>
+    <div id="r-bars"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">💘 它对你的真实定位</div>
+    <div class="desc" id="r-love-level" style="color:#ff5e87;font-weight:600"></div>
+    <div class="desc" id="r-scene-detail"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">👀 依恋类型</div>
+    <div class="desc" id="r-eye"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">👶 心理年龄</div>
+    <div class="desc" id="r-age"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">💓 它偷偷爱你的方式</div>
+    <div class="desc" id="r-love-way" style="color:#ff5e87"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">👁️ 在它眼里，你是？</div>
+    <div class="desc" id="r-view"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">🧠 狗界MBTI</div>
+    <div class="desc" id="r-mbti"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">🐶 在别的狗眼里，它是？</div>
+    <div class="desc" id="r-otherdog"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">📚 对付它的小妙招</div>
+    <div class="desc" id="r-train"></div>
+  </div>
+  <div class="section">
+    <div class="section-head">🤍 最佳相处姿势</div>
+    <div class="desc" id="r-guide"></div>
+  </div>
+
+  <div class="copy-box">
+    <div class="copy-title">📱 朋友圈文案</div>
+    <div class="copy-text" id="r-copy"></div>
+    <button class="copy-btn" onclick="copy(this)">复制文案</button>
+  </div>
+
+  <div class="final-quote">
+    它用一生的天真与赤诚，只爱你一个人。<br>
+    请你，也好好守护它一辈子呀。
+  </div>
+
+  <button class="btn-share">🐾 生成我的狗狗海报</button>
+  <div class="btn-restart" onclick="location.reload()">再测一次</div>
+</div>
+
+<script>
+let currentPage = 1;
+const totalQuestions = 20;
+let scoreList = Array(totalQuestions + 1).fill(0);
+
+function goTest() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('question-box').classList.add('active');
+  showPage(1);
+}
+
+function showPage(n) {
+  currentPage = n;
+  document.querySelectorAll('.question-page').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.question-page[data-page="${n}"]`).classList.add('active');
+  
+  const pageEl = document.querySelector(`.question-page[data-page="${n}"]`);
+  const opts = pageEl.querySelectorAll('.option');
+  opts.forEach(o => o.classList.remove('selected'));
+  const s = scoreList[n];
+  if (s !== 0) {
+    opts.forEach(o => {
+      if (parseInt(o.dataset.score) === s) o.classList.add('selected');
+    });
+  }
+}
+
+function goPrev() {
+  if (currentPage > 1) showPage(currentPage - 1);
+}
+
+document.querySelectorAll('.option').forEach(opt => {
+  opt.addEventListener('click', function() {
+    const page = parseInt(this.closest('.question-page').dataset.page);
+    const score = parseInt(this.dataset.score);
+    scoreList[page] = score;
+    const opts = this.parentElement.querySelectorAll('.option');
+    opts.forEach(o => o.classList.remove('selected'));
+    this.classList.add('selected');
+    setTimeout(() => {
+      if (currentPage < totalQuestions) showPage(currentPage + 1);
+    }, 200);
+  });
+});
+
+document.querySelectorAll('.btn-next').forEach(btn => {
+  btn.addEventListener('click', function() {
+    if (currentPage < totalQuestions) {
+      showPage(currentPage + 1);
+    } else {
+      const totalScore = scoreList.slice(1).reduce((a, b) => a + b, 0);
+      document.getElementById('question-box').classList.remove('active');
+      document.getElementById('result-box').classList.add('active');
+      showResult(totalScore);
+    }
+  });
+});
+
+const results = [
+{
+min:20,max:39,
+title:"👑 它的宇宙唯一真神",
+sub:"你说啥都对，全家你最大",
+tags:["主神","信仰级主人","绝对权威"],
+dogSetting:["满眼是你","寸步不离","唯命是从"],
+score:"地位指数 99分 · 主神待遇",
+bars:[
+{n:"忠诚度",p:99,desc:"你放个屁都是圣旨"},
+{n:"服从度",p:98,desc:"主打一个无条件听话"},
+{n:"粘人度",p:99,desc:"看不见你直接焦虑"}
+],
+love:"在它心里，你不是主人，是下凡的神。它这辈子所有偏爱，全砸你身上了。",
+sceneDetail:"你一抬手它就贴贴，你一说话它立正，出门只跟你走，谁叫都装听不见。",
+eye:"极致崇拜型依恋，看你自带十级滤镜。",
+age:"5岁懂事小孩，满心满眼全是你。",
+loveWay:"默默守在你脚边，你一难过它立刻贴贴。",
+view:"你是它生命全部意义，不可撼动的唯一主神。",
+mbti:"ENFJ 温柔领袖小狗，懂事到让人心疼。",
+otherdog:"狗界顶级忠犬，别的狗都羡慕哭。",
+train:"多夸它！越夸越乖，比打骂管用100倍。",
+guide:"放心享受它的崇拜，它心甘情愿跟你一辈子。",
+copy:"测完封神！在狗狗眼里我是👑唯一真神，家庭地位拉满，这辈子没白养🐶"
+},
+{
+min:40,max:49,
+title:"❤️ 亲爹亲妈本爹妈",
+sub:"它的安全感全靠你续命",
+tags:["顶级妈宝","粘人挂件","安全感黑洞"],
+dogSetting:["24小时贴贴","撒娇冠军","离不开爹妈"],
+score:"依赖指数 97分 · 亲爹妈待遇",
+bars:[
+{n:"忠诚度",p:97,desc:"这辈子只认你这对爹妈"},
+{n:"服从度",p:90,desc:"看在你疼它份上超听话"},
+{n:"粘人度",p:98,desc:"人形挂件，甩都甩不掉"}
+],
+love:"它不是把你当主人，是把你当亲爹妈。你不在=天塌了，你回家=世界亮了。",
+sceneDetail:"睡觉必须压你身上，你出门它蹲门口苦等，回家第一个飞扑，委屈只往你怀里钻。",
+eye:"焦虑依恋型，生怕爹妈突然不要自己。",
+age:"3岁奶娃，又粘又软，一刻离不开。",
+loveWay:"疯狂摇尾巴、贴贴、求抱抱，把你当全世界。",
+view:"你是它全部安全感，是它这辈子唯一的家人。",
+mbti:"ISFJ 守护天使小狗，内心敏感只对你撒娇。",
+otherdog:"狗界小哭包，温柔软萌谁见谁爱。",
+train:"别凶它！它会记仇还会偷偷难过。",
+guide:"出门前跟它说一声，它会安心等你回家。",
+copy:"谁懂啊！狗狗把我当亲爹亲妈😭 依赖感拉满，真的被狠狠治愈。"
+},
+{
+min:50,max:59,
+title:"🦮 江湖带头大哥",
+sub:"你是大哥，它是贴身保镖",
+tags:["护主狂魔","忠心小弟","江湖义气"],
+dogSetting:["大哥至上","誓死跟随","专业护驾"],
+score:"大哥指数 92分 · 小弟认主",
+bars:[
+{n:"忠诚度",p:92,desc:"大哥罩我，我护大哥一生"},
+{n:"服从度",p:85,desc:"大哥说啥就是啥，绝不顶嘴"},
+{n:"粘人度",p:88,desc:"大哥去哪我去哪"}
+],
+love:"你是它认定的带头大哥，它是你最铁的小弟。有人敢动你，它第一个冲上去。",
+sceneDetail:"出门永远跟在你侧后方，有人靠近先挡你前面，玩具先给你玩，好吃的先让你尝。",
+eye:"崇拜小弟型，看你全是敬佩与忠诚。",
+age:"4~5岁讲义气小老弟。",
+loveWay:"跟在你身后当保镖，帮你镇场子撑场面。",
+view:"你是能带它闯天下的大哥，它愿意一辈子跟着你。",
+mbti:"ESFJ 社交小弟小狗，热情讲义气。",
+otherdog:"狗界小老弟，人缘好到爆炸。",
+train:"给它点任务感，它会觉得自己超有用。",
+guide:"偶尔给点小奖励，它会更死心塌地。",
+copy:"实锤！我是狗子的带头大哥🦮 它是我最铁跟班，这狗没白疼！"
+},
+{
+min:60,max:69,
+title:"🤝 拜把子损友",
+sub:"平级兄弟，相爱相杀",
+tags:["快乐搭子","互坑队友","疯批玩伴"],
+dogSetting:["一起疯","一起摆烂","平等互殴"],
+score:"兄弟指数 85分 · 平起平坐",
+bars:[
+{n:"忠诚度",p:85,desc:"是兄弟就一辈子"},
+{n:"服从度",p:65,desc:"凭啥听你的？平等交流"},
+{n:"快乐度",p:90,desc:"跟你在一起最开心"}
+],
+love:"它不把你当主人，只当拜把子损友。平等、快乐、偶尔互坑，主打一个谁也别管谁。",
+sceneDetail:"你叫它它看心情，你躺它也躺，你吃它也抢，你emo它装死，主打兄弟摆烂陪伴。",
+eye:"平等玩伴型，咱俩地位一模一样。",
+age:"2~3岁爱玩爱闹没大没小。",
+loveWay:"陪你一起疯、一起摆烂、一起发呆。",
+view:"你是最好的玩搭子，快乐第一，身份第二。",
+mbti:"ESFP 快乐疯批小狗，开心最重要。",
+otherdog:"狗界开心果，调皮但超可爱。",
+train:"零食诱惑最管用，讲道理它根本听不懂。",
+guide:"互坑也是爱，陪它疯就完事了。",
+copy:"和狗狗拜把子了！它是我🤝最佳损友，相爱相杀太好嗑了！"
+},
+{
+min:70,max:79,
+title:"🍚 活体自动饭票",
+sub:"它爱的不是你，是饭！",
+tags:["干饭王者","无情干饭机器","骗吃专业户"],
+dogSetting:["吃饭积极分子","卖萌骗吃","不认人只认饭"],
+score:"饭票指数 90分 · 专职投喂员",
+bars:[
+{n:"亲密度",p:88,desc:"有吃的就是爹，没吃的靠边站"},
+{n:"服从度",p:60,desc:"没零食=听不见"},
+{n:"干饭魂",p:99,desc:"干饭比命重要一万倍"}
+],
+love:"别误会，它爱的不是你，是你的喂食速度。感情可以淡，饭点绝对不能乱。",
+sceneDetail:"一拿碗瞬间闪现，吃完立刻翻脸不认人，自己玩自己的，真实又扎心。",
+eye:"现实依恋型，谁有饭谁就是它亲爹。",
+age:"3岁吃货，眼里只有吃，没有感情。",
+loveWay:"看在饭的面子上，勉强对你好一点。",
+view:"你是长期稳定饭票，吃饱就各玩各的。",
+mbti:"ENFP 现实干饭小狗，机灵爱吃有点小自私。",
+otherdog:"狗界干饭人，谁有吃的跟谁走。",
+train:"用零食训它，一训一个准，比啥都管用。",
+guide:"接受现实，至少它为了饭还会对你卖萌。",
+copy:"扎心了🍚 在狗狗眼里我只是活体饭票！吃饱就翻脸，这狗谁要谁领走😂"
+},
+{
+min:80,max:89,
+title:"😈 家里头号逆子",
+sub:"拆家顶嘴，无法无天",
+tags:["拆家悍匪","叛逆祖宗","甩脸子大师"],
+dogSetting:["家里一哥","顶嘴专家","叛逆本逆"],
+score:"叛逆指数 80分 · 家庭小霸王",
+bars:[
+{n:"自我意识",p:90,desc:"这个家它说了算"},
+{n:"服从度",p:40,desc:"主打一个左耳进右耳出"},
+{n:"拆家潜力",p:85,desc:"心情不好=家具遭殃"}
+],
+love:"它爱你，但更爱造反。你说东它往西，你批评它顶嘴，典型无法无天头号逆子。",
+sceneDetail:"叫它假装听不见，批评它直接甩脸子，没人在家就拆家，主打我开心最重要。",
+eye:"叛逆反抗型，谁也管不住本少爷/大小姐。",
+age:"5岁熊孩子，调皮捣蛋第一名。",
+loveWay:"偶尔给你好脸色，就算是顶级示爱了。",
+view:"你是管不住它的打工人，它才是一家之主。",
+mbti:"ESTP 社牛叛逆小狗，胆大调皮主意超大。",
+otherdog:"狗界大哥大，谁都不服就服自己。",
+train:"先消耗精力再立规矩，不然根本不听。",
+guide:"逆子也是宝，忍一忍，毕竟是自己选的。",
+copy:"没白养！我家狗是😈头号逆子，拆家顶嘴样样行，我真的会谢！"
+},
+{
+min:90,max:99,
+title:"🧘 佛系摆烂老祖",
+sub:"高冷大爷，万事不关心",
+tags:["高冷老干部","淡定摆烂","与世无争"],
+dogSetting:["淡定大爷","佛系本佛","莫挨老子"],
+score:"佛系指数 95分 · 心如止水",
+bars:[
+{n:"情绪稳定",p:95,desc:"天塌下来也淡定"},
+{n:"热情度",p:30,desc:"莫挨老子，别烦我"},
+{n:"摆烂度",p:99,desc:"怎么舒服怎么来"}
+],
+love:"它对你是淡淡的陪伴，不粘不闹，佛系老祖，主打平静、摆烂、无所谓。",
+sceneDetail:"你回家它抬个头意思一下，你摸它它不动，你忙它睡觉，主打与世无争。",
+eye:"淡漠淡定型，万物皆空，无欲无求。",
+age:"7~8岁成熟大爷，看透一切红尘。",
+loveWay:"安安静静待在你旁边，不打扰就是最高级温柔。",
+view:"你是同住室友，互不干涉，和平相处。",
+mbti:"ISTJ 高冷稳重大爷型，边界感强不爱热闹。",
+otherdog:"狗界老干部，高冷话少不好接近。",
+train:"固定规律最好，别折腾它。",
+guide:"尊重它的佛系，陪伴就是最好的爱。",
+copy:"我家狗是🧘佛系摆烂老祖！高冷淡定，我负责干活它负责摆烂~"
+},
+{
+min:100,max:200,
+title:"🙇 终身御用仆人",
+sub:"你是小弟，它是帝王",
+tags:["霸道总裁","狗界皇帝","甩脸子皇帝"],
+dogSetting:["家里帝王","你是仆人","它说了算"],
+score:"仆人指数 30分 · 家庭地位垫底",
+bars:[
+{n:"家庭地位",p:20,desc:"它老大，你仆人"},
+{n:"使唤度",p:90,desc:"它动动嘴，你跑断腿"},
+{n:"傲娇度",p:95,desc:"哄它还得看它心情"}
+],
+love:"它对你是主子对仆人的恩赐，你负责端茶倒水铲屎，它负责高贵冷艳享受。",
+sceneDetail:"它往那一躺你就得伺候，它去哪你得跟着，它不爽还能给你甩脸色。",
+eye:"霸道支配型，这个家它说了算，你只是打工的。",
+age:"8岁小老头，傲娇又霸道。",
+loveWay:"赏脸让你摸两下，就是对你的顶级恩赐。",
+view:"你是终身御用仆人兼保姆，负责铲屎喂饭陪玩。",
+mbti:"ISTP 霸道自我型，主意大傲娇支配欲强。",
+otherdog:"狗界皇帝，气场两米八谁都不敢惹。",
+train:"你必须立规矩，不然它永远骑你头上。",
+guide:"偶尔硬气一点，家庭地位要抢回来！",
+copy:"服了！在狗眼里我是🙇终身御用仆人，它才是家里帝王，笑不活了！"
+}
+];
+
+function showResult(totalScore) {
+  const res = results.find(r => totalScore >= r.min && totalScore <= r.max) || results[0];
+  document.getElementById('r-title').innerText = res.title;
+  document.getElementById('r-sub').innerText = res.sub;
+  document.getElementById('r-score').innerText = res.score;
+  document.getElementById('r-love-level').innerText = res.love;
+  document.getElementById('r-scene-detail').innerText = res.sceneDetail;
+  document.getElementById('r-eye').innerText = res.eye;
+  document.getElementById('r-age').innerText = res.age;
+  document.getElementById('r-love-way').innerText = res.loveWay;
+  document.getElementById('r-view').innerText = res.view;
+  document.getElementById('r-mbti').innerText = res.mbti;
+  document.getElementById('r-otherdog').innerText = res.otherdog;
+  document.getElementById('r-train').innerText = res.train;
+  document.getElementById('r-guide').innerText = res.guide;
+  document.getElementById('r-copy').innerText = res.copy;
+  document.getElementById('r-tags').innerHTML = res.tags.map(t=>`<div class="tag">${t}</div>`).join('');
+  document.getElementById('r-dog-setting').innerHTML = res.dogSetting.map(t=>`<div class="tag">${t}</div>`).join('');
+  document.getElementById('r-bars').innerHTML = res.bars.map(b=>`
+  <div class="bar-box">
+    <div class="bar-text"><span>${b.n}</span><span>${b.p}%</span></div>
+    <div class="bar-desc">${b.desc}</div>
+    <div class="bar"><div class="bar-fill" style="width:${b.p}%"></div></div>
+  </div>`).join('');
+}
+
+function copy(el) {
+  navigator.clipboard.writeText(document.getElementById('r-copy').innerText).then(()=>{
+    el.innerText = '复制成功';
+    setTimeout(()=>el.innerText='复制文案',800);
+  });
+}
+</script>
+</body>
+</html>
